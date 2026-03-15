@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ELECNOR PERU | Ficha de Equipo</title>
+<style>
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ── BODY / FONDO ── */
+body{
+  font-family:'Segoe UI',system-ui,Arial,sans-serif;
+  background:linear-gradient(160deg,#0f172a 0%,#1e3a8a 50%,#1d4ed8 100%);
+  min-height:100vh;display:flex;align-items:flex-start;
+  justify-content:center;padding:20px 14px;
+}
+
+/* ── TARJETA PRINCIPAL ── */
+.card{
+  background:#fff;border-radius:24px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.6);
+  width:100%;max-width:420px;margin:auto;
+}
+
+/* ── CABECERA AZUL ── */
+.hdr{
+  background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%);
+  padding:20px 22px 16px;position:relative;overflow:hidden;
+}
+.hdr::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:150px;height:150px;background:rgba(255,255,255,.05);border-radius:50%;
+}
+.badge{
+  display:inline-flex;align-items:center;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  border-radius:30px;padding:4px 13px;margin-bottom:10px;
+}
+.badge span{color:#93c5fd;font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.cod{color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;gap:9px;line-height:1.1}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sub{color:#bfdbfe;font-size:11px;margin-top:5px;line-height:1.5}
+
+/* ── FOTO — protagonista ── */
+.foto-wrap{
+  background:#0f172a;min-height:240px;max-height:340px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.foto-img{width:100%;max-height:340px;object-fit:cover;display:block}
+.no-foto{
+  width:100%;min-height:240px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;
+}
+.no-foto .icon{font-size:60px;opacity:.12}
+.no-foto p{color:#4b5563;font-size:12px;font-style:italic}
+
+/* ── SEPARADOR ── */
+.sep{height:1px;background:linear-gradient(90deg,transparent,#e2e8f0,transparent)}
+
+/* ── DATOS DEL EQUIPO ── */
+.info{padding:16px 20px;background:#f8fafc}
+.sec{
+  font-size:8px;font-weight:700;color:#94a3b8;
+  letter-spacing:1.8px;text-transform:uppercase;
+  padding-bottom:7px;margin-bottom:10px;
+  border-bottom:2px solid #1d4ed8;display:inline-block;
+}
+.row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid #edf0f3;
+}
+.row:last-child{border-bottom:none}
+.lbl{font-size:8.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
+.val{font-size:10px;color:#0f172a;font-weight:600;text-align:right;max-width:63%;margin-left:8px}
+.pill{padding:3px 12px;border-radius:20px;font-size:8.5px;font-weight:700}
+
+/* ── BOTÓN IMPRIMIR ── */
+.btn{
+  display:block;margin:14px 20px 6px;padding:13px;
+  background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+  color:#fff;border:none;border-radius:12px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  letter-spacing:.8px;text-align:center;
+  width:calc(100% - 40px);
+  font-family:'Segoe UI',system-ui,sans-serif;
+}
+
+/* ── PIE ── */
+.foot{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  padding:11px 20px;display:flex;justify-content:space-between;
+  align-items:center;margin-top:8px;
+}
+.foot p{color:#475569;font-size:7.5px;letter-spacing:.8px;text-transform:uppercase}
+.foot span{color:#93c5fd;font-size:7.5px;font-weight:700}
+
+/* ── ERROR / LOADING ── */
+.spin-wrap{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;
+}
+.spinner{
+  width:40px;height:40px;
+  border:3px solid rgba(255,255,255,.15);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-wrap p{color:rgba(255,255,255,.5);font-size:12px}
+.err-wrap{
+  background:#fff;border-radius:20px;padding:48px 28px;
+  text-align:center;max-width:340px;margin:auto;
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.err-wrap h2{color:#1d4ed8;margin-bottom:14px;font-size:20px}
+.err-wrap p{color:#64748b;font-size:13px;line-height:1.8}
+
+/* ── IMPRESIÓN: mantiene EXACTAMENTE el diseño visual ── */
+@media print{
+  @page{size:A4;margin:10mm}
+  body{
+    background:linear-gradient(160deg,#0f172a 0%,#1e3a8a 50%,#1d4ed8 100%) !important;
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+    color-adjust:exact !important;
+    padding:0;display:block;
+  }
+  .card{
+    border-radius:16px;
+    box-shadow:0 8px 30px rgba(0,0,0,.3) !important;
+    max-width:100%;
+    page-break-inside:avoid;
+  }
+  .hdr{
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+    background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#1d4ed8 100%) !important;
+  }
+  .foto-wrap{
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+    background:#0f172a !important;
+  }
+  .info{background:#f8fafc !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important;}
+  .foot{
+    -webkit-print-color-adjust:exact !important;
+    print-color-adjust:exact !important;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a) !important;
+  }
+  .btn{display:none !important}
+}
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="spin-wrap">
+    <div class="spinner"></div>
+    <p>Cargando ficha del equipo...</p>
+  </div>
+</div>
+
+<script>
+/* ─── Convierte URL de Google Drive a imagen directa ─── */
+function toImg(url){
+  if(!url) return '';
+  url = url.trim();
+  // Google Drive /file/d/FILE_ID/
+  var m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if(m) return 'https://lh3.googleusercontent.com/d/'+m[1];
+  // Google Drive ?id=FILE_ID
+  m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if(m) return 'https://lh3.googleusercontent.com/d/'+m[1];
+  // Dropbox
+  if(url.indexOf('dropbox.com')>-1)
+    return url.replace('?dl=0','?raw=1').replace('www.dropbox','dl.dropboxusercontent');
+  return url;
+}
+
+function esc(s){
+  return String(s||'')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+(function(){
+  var p        = new URLSearchParams(window.location.search);
+  var cod      = p.get('cod')      || '';
+  var placa    = p.get('placa')    || '';
+  var tipo     = p.get('tipo')     || '';
+  var marca    = p.get('marca')    || '';
+  var modelo   = p.get('modelo')   || '';
+  var proyecto = p.get('proyecto') || '';
+  var estado   = p.get('estado')   || '';
+  var personal = p.get('personal') || '';
+  var foto     = p.get('foto')     || '';
+
+  if(!cod){
+    document.getElementById('root').innerHTML=
+      '<div class="err-wrap"><h2>⚡ ELECNOR PERU</h2>'+
+      '<p>No se encontraron datos del equipo.<br><br>'+
+      'Escanea el código QR impreso<br>para ver la ficha completa.</p></div>';
+    return;
+  }
+
+  document.title = cod + ' | ELECNOR PERU';
+
+  var activo   = estado.toUpperCase()==='ACTIVO';
+  var dotColor = activo ? '#22c55e' : '#ef4444';
+  var pillBg   = activo ? '#dcfce7' : '#fee2e2';
+  var pillFg   = activo ? '#166534' : '#991b1b';
+
+  /* Foto */
+  var imgSrc = toImg(foto);
+  var fotoHTML = imgSrc
+    ? '<div class="foto-wrap">'+
+        '<img class="foto-img" id="fi" src="'+esc(imgSrc)+'" alt="'+esc(cod)+'"/>'+
+        '<div id="nf" class="no-foto" style="display:none">'+
+          '<span class="icon">📷</span><p>Imagen no disponible</p>'+
+        '</div>'+
+      '</div>'
+    : '<div class="foto-wrap"><div class="no-foto">'+
+        '<span class="icon">📷</span><p>Sin foto registrada</p>'+
+      '</div></div>';
+
+  var perRow = personal
+    ? '<div class="row"><span class="lbl">Personal Asignado</span>'+
+      '<span class="val">'+esc(personal)+'</span></div>'
+    : '';
+
+  document.getElementById('root').innerHTML =
+    '<div class="card">'+
+      '<div class="hdr">'+
+        '<div class="badge"><span>⚡ ELECNOR PERU S.A.C.</span></div>'+
+        '<div class="cod">'+
+          '<span class="dot" style="background:'+dotColor+';box-shadow:0 0 8px '+dotColor+'"></span>'+
+          esc(cod)+
+        '</div>'+
+        '<div class="sub">🏷️ '+esc(placa)+' &nbsp;•&nbsp; '+esc(marca)+' '+esc(modelo)+'</div>'+
+      '</div>'+
+
+      fotoHTML +
+
+      '<div class="sep"></div>'+
+
+      '<div class="info">'+
+        '<div class="sec">Información del Equipo</div>'+
+        '<div class="row"><span class="lbl">Código Interno</span><span class="val">'+esc(cod)+'</span></div>'+
+        '<div class="row"><span class="lbl">Placa / Serie</span><span class="val">'+esc(placa)+'</span></div>'+
+        '<div class="row"><span class="lbl">Tipo</span><span class="val">'+esc(tipo)+'</span></div>'+
+        '<div class="row"><span class="lbl">Marca</span><span class="val">'+esc(marca)+'</span></div>'+
+        '<div class="row"><span class="lbl">Modelo</span><span class="val">'+esc(modelo)+'</span></div>'+
+        '<div class="row"><span class="lbl">Proyecto</span><span class="val">'+esc(proyecto)+'</span></div>'+
+        perRow+
+        '<div class="row"><span class="lbl">Estado</span><span class="val">'+
+          '<span class="pill" style="background:'+pillBg+';color:'+pillFg+'">'+esc(estado)+'</span>'+
+        '</span></div>'+
+      '</div>'+
+
+      '<button class="btn" onclick="window.print()">🖨️ &nbsp;IMPRIMIR FICHA</button>'+
+
+      '<div class="foot">'+
+        '<p>ERP ELECNOR PERU &bull; MAESTRO DE EQUIPOS</p>'+
+        '<span>'+new Date().toLocaleDateString('es-PE')+'</span>'+
+      '</div>'+
+    '</div>';
+
+  /* Error handler foto */
+  var img = document.getElementById('fi');
+  if(img){
+    img.onerror=function(){
+      this.style.display='none';
+      var nf=document.getElementById('nf');
+      if(nf) nf.style.display='flex';
+    };
+  }
+})();
+</script>
+</body>
+</html>
